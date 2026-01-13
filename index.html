@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Random 3 | Rank maker MCQs - Karun Madhav S.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-purple: #bc13fe;
+            --lavender-main: #b388ff; /* Solid Bluish Lavender */
+            --lavender-light: #d1b3ff;
+            --deep-space: #050510;
+        }
+
+        body {
+            background-color: var(--deep-space);
+            color: #e6e6fa;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ULTRA FAST Dynamic Background */
+        .dynamic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #050510 0%, #150a2e 50%, #08081a 100%);
+            z-index: -1;
+        }
+
+        .glow-sphere {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            /* Speed significantly increased from 12s to 4s for high intensity */
+            animation: move 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes move {
+            0% { transform: translate(-20%, -20%) scale(1); }
+            100% { transform: translate(60%, 30%) scale(1.4); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(179, 136, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+        }
+
+        .neon-text {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.7);
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .btn-neon {
+            background: transparent;
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .btn-neon:hover:not(:disabled) {
+            background: var(--neon-blue);
+            color: var(--deep-space);
+            box-shadow: 0 0 30px var(--neon-blue);
+        }
+
+        /* OPTION STYLING */
+        .option-container {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s ease-out;
+            cursor: pointer;
+            position: relative;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .option-container:hover {
+            border-color: var(--lavender-main);
+            background: rgba(179, 136, 255, 0.08);
+        }
+
+        /* SOLID BLUISH-LAVENDER GLOW - NO ANIMATION */
+        .option-container.selected {
+            background: rgba(179, 136, 255, 0.3) !important;
+            border-color: var(--lavender-main) !important;
+            box-shadow: 
+                0 0 20px rgba(179, 136, 255, 0.9),
+                0 0 40px rgba(179, 136, 255, 0.4),
+                inset 0 0 15px rgba(179, 136, 255, 0.5);
+            transform: translateX(12px);
+        }
+
+        .option-indicator {
+            transition: all 0.2s ease;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--lavender-light);
+        }
+
+        .selected .option-indicator {
+            background: var(--lavender-main);
+            color: var(--deep-space);
+            border-color: var(--lavender-light);
+            box-shadow: 0 0 20px var(--lavender-main);
+        }
+
+        .palette-btn.active { 
+            border: 2px solid var(--neon-blue); 
+            box-shadow: 0 0 15px var(--neon-blue);
+            background: rgba(0, 242, 255, 0.1);
+        }
+        
+        .palette-btn.answered { 
+            background: var(--lavender-main); 
+            color: var(--deep-space);
+        }
+
+        #timer {
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="dynamic-bg">
+        <div class="glow-sphere" style="top: -10%; left: -10%; background: radial-gradient(circle, rgba(0, 242, 255, 0.3) 0%, transparent 70%);"></div>
+        <div class="glow-sphere" style="bottom: -10%; right: -10%; background: radial-gradient(circle, rgba(179, 136, 255, 0.45) 0%, transparent 70%); animation-delay: -1s;"></div>
+    </div>
+
+    <div id="setup-screen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="glass-card p-10 rounded-3xl max-w-2xl w-full text-center relative overflow-hidden">
+            <h1 class="text-5xl neon-text mb-2 tracking-tighter">MATH RANDOM 3</h1>
+            <p class="text-purple-300 italic mb-8 font-light tracking-widest uppercase text-sm">Rank maker MCQs — Karun Madhav S.</p>
+            <button onclick="startExam()" class="btn-neon w-full py-5 rounded-2xl text-2xl font-bold">Initiate Arena</button>
+        </div>
+    </div>
+
+    <div id="exam-screen" class="hidden min-h-screen p-4 md:p-8">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <div class="lg:col-span-3 space-y-6">
+                <div class="flex justify-between items-center mb-2">
+                    <div class="flex items-center gap-4">
+                        <span class="neon-text text-2xl">Q.<span id="current-index-display">1</span></span>
+                        <div class="h-1 w-32 bg-white/10 rounded-full overflow-hidden">
+                            <div id="progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-purple-500 transition-all duration-500" style="width: 5%"></div>
+                        </div>
+                    </div>
+                    <div id="timer" class="text-3xl font-bold font-mono text-red-400 border-2 border-red-500/30 px-6 py-2 rounded-2xl">40:00</div>
+                </div>
+
+                <div class="glass-card p-10 rounded-3xl min-h-[450px] relative">
+                    <div id="source-tag" class="absolute top-6 right-8 text-[10px] font-bold uppercase tracking-[0.3em] text-cyan-400 opacity-80">Source: CBSE Exemplar</div>
+                    <div id="question-text" class="text-xl md:text-2xl leading-relaxed mb-10 font-medium"></div>
+                    <div id="options-grid" class="space-y-4"></div>
+                </div>
+
+                <div class="flex justify-between items-center pt-6">
+                    <button onclick="prevQuestion()" id="prev-btn" class="btn-neon px-8 py-3 rounded-xl opacity-50 cursor-not-allowed">Back</button>
+                    <button onclick="finishExam()" class="bg-purple-600 hover:bg-purple-500 text-white px-10 py-3 rounded-xl font-bold transition-all shadow-lg shadow-purple-500/20">Finish Exam</button>
+                    <button onclick="nextQuestion()" id="next-btn" class="btn-neon px-8 py-3 rounded-xl">Next</button>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="glass-card p-6 rounded-3xl">
+                    <h3 class="text-xs font-bold uppercase tracking-widest mb-6 text-purple-400 flex items-center gap-2">Navigator</h3>
+                    <div class="grid grid-cols-5 gap-3" id="palette-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="result-screen" class="hidden min-h-screen p-4 md:p-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="glass-card p-10 rounded-[3rem] text-center mb-8">
+                <h2 class="text-5xl neon-text mb-4">MISSION REPORT</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/10">
+                        <div class="text-[10px] text-cyan-400 uppercase font-black mb-2">Score</div>
+                        <div class="text-4xl font-black" id="res-score">0/20</div>
+                    </div>
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/10">
+                        <div class="text-[10px] text-purple-400 uppercase font-black mb-2">Accuracy</div>
+                        <div class="text-4xl font-black" id="res-accuracy">0%</div>
+                    </div>
+                </div>
+                <div id="review-container" class="space-y-6 text-left"></div>
+                <button onclick="location.reload()" class="mt-10 btn-neon px-16 py-4 rounded-full text-xl font-black">Reset Simulation</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "If α and β are the zeroes of the polynomial f(x) = px² + qx + r, then the polynomial whose zeroes are 1/α and 1/β is:", o: ["rx² + qx + p", "qx² + rx + p", "px² + rx + q", "rx² + px + q"], a: 0, source: "CBSE PYQ (HOTS)" },
+            { q: "For what value of k, do the equations 3x - y + 8 = 0 and 6x - ky = -16 represent coincident lines?", o: ["1/2", "2", "-2", "-1/2"], a: 1, source: "CBSE SQP 2024" },
+            { q: "The number of polynomials having zeroes as -2 and 5 is:", o: ["1", "2", "3", "more than 3"], a: 3, source: "CBSE 2023 (Tough Set)" },
+            { q: "If the HCF of 65 and 117 is expressible in the form 65m – 117, then the value of m is:", o: ["4", "2", "1", "3"], a: 1, source: "NCERT Exemplar" },
+            { q: "If the sum of the first n terms of an AP is 3n² + n and its common difference is 6, then its first term is:", o: ["2", "3", "4", "1"], a: 2, source: "CBSE Standard PYQ" },
+            { q: "In a circle of radius 14 cm, an arc subtends an angle of 60° at the centre. Find the length of the arc.", o: ["11 cm", "22 cm", "44 cm", "14.67 cm"], a: 1, source: "CBSE 2023 Set 1" },
+            { q: "The probability that a non-leap year has 53 Sundays is:", o: ["2/7", "5/7", "6/7", "1/7"], a: 3, source: "CBSE Competency Based" },
+            { q: "If sin θ + sin² θ = 1, then the value of (cos² θ + cos⁴ θ) is:", o: ["1", "1/2", "2", "0"], a: 0, source: "Board Favorite HOTS" },
+            { q: "The ratio of the volume of a cube to that of the sphere which will exactly fit inside the cube is:", o: ["π : 6", "6 : π", "3 : π", "π : 3"], a: 1, source: "CBSE Exam 2022" },
+            { q: "If the zeroes of the quadratic polynomial x² + (a + 1)x + b are 2 and -3, then:", o: ["a = -7, b = -1", "a = 5, b = -1", "a = 2, b = -6", "a = 0, b = -6"], a: 3, source: "Exemplar Tough" },
+            { q: "The reflection of point (-3, 5) in x-axis is:", o: ["(3, 5)", "(3, -5)", "(-3, -5)", "(-3, 5)"], a: 2, source: "Coordinate Trick" },
+            { q: "Two dice are thrown. Probability that the sum is a multiple of 4 is:", o: ["1/2", "1/3", "1/4", "1/9"], a: 2, source: "Probability HOTS" },
+            { q: "If tan θ = a/b, then (a sin θ - b cos θ) / (a sin θ + b cos θ) is:", o: ["(a² + b²)/(a² - b²)", "a² / (a² + b²)", "(a² - b²)/(a² + b²)", "b² / (a² + b²)"], a: 2, source: "Trig Logic" },
+            { q: "In an equilateral triangle ABC, if AD ⊥ BC, then AD² is:", o: ["3 CD²", "4 CD²", "3/2 CD²", "2 CD²"], a: 0, source: "Triangles Theorem" },
+            { q: "Value of k for which 2x² – kx + k = 0 has equal roots is:", o: ["0 only", "4 only", "8 only", "0, 8"], a: 3, source: "Quadratic Board MCQ" },
+            { q: "Find the 10th term from the end of the AP: 4, 9, 14, ..., 254.", o: ["209", "204", "214", "219"], a: 0, source: "Arithmetic Progressions" },
+            { q: "If sphere radius is doubled, volume ratio (New : Old) is:", o: ["2:1", "4:1", "8:1", "1:8"], a: 2, source: "Surface Volumes" },
+            { q: "Which is an irrational number?", o: ["2.333...", "3.14159...", "√4", "0.375"], a: 1, source: "Real Number Concept" },
+            { q: "The distance of P(2, 3) from the x-axis is:", o: ["2 units", "3 units", "1 unit", "5 units"], a: 1, source: "Coordinate Trick" },
+            { q: "The median of first 10 prime numbers is:", o: ["11", "12", "13", "12.9"], a: 1, source: "Statistics Hard" }
+        ];
+
+        let currentIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let timeRemaining = 40 * 60;
+        let timerInterval;
+        let startTime;
+
+        function startExam() {
+            document.getElementById('setup-screen').classList.add('hidden');
+            document.getElementById('exam-screen').classList.remove('hidden');
+            startTime = Date.now();
+            renderPalette();
+            loadQuestion(0);
+            startTimer();
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                const mins = Math.floor(timeRemaining / 60);
+                const secs = timeRemaining % 60;
+                document.getElementById('timer').textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                if (timeRemaining <= 0) finishExam();
+            }, 1000);
+        }
+
+        function loadQuestion(index) {
+            currentIndex = index;
+            const q = questions[index];
+            document.getElementById('current-index-display').textContent = index + 1;
+            document.getElementById('question-text').innerHTML = q.q;
+            document.getElementById('progress-bar').style.width = `${((index + 1) / questions.length) * 100}%`;
+            
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+            q.o.forEach((option, i) => {
+                const div = document.createElement('div');
+                div.className = `option-container p-6 rounded-2xl flex items-center gap-6 ${userAnswers[index] === i ? 'selected' : ''}`;
+                div.onclick = () => selectOption(i);
+                div.innerHTML = `
+                    <div class="option-indicator w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">
+                        ${String.fromCharCode(65 + i)}
+                    </div>
+                    <span class="text-lg">${option}</span>
+                `;
+                optionsGrid.appendChild(div);
+            });
+
+            document.getElementById('prev-btn').disabled = index === 0;
+            document.getElementById('prev-btn').style.opacity = index === 0 ? '0.3' : '1';
+            updatePalette();
+        }
+
+        function selectOption(index) {
+            userAnswers[currentIndex] = index;
+            loadQuestion(currentIndex);
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) loadQuestion(currentIndex + 1);
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) loadQuestion(currentIndex - 1);
+        }
+
+        function renderPalette() {
+            const grid = document.getElementById('palette-grid');
+            grid.innerHTML = '';
+            for (let i = 0; i < questions.length; i++) {
+                const btn = document.createElement('div');
+                btn.className = 'palette-btn h-12 flex items-center justify-center rounded-xl cursor-pointer border border-white/10 font-bold';
+                btn.textContent = i + 1;
+                btn.onclick = () => loadQuestion(i);
+                btn.id = `palette-${i}`;
+                grid.appendChild(btn);
+            }
+        }
+
+        function updatePalette() {
+            for (let i = 0; i < questions.length; i++) {
+                const btn = document.getElementById(`palette-${i}`);
+                btn.classList.remove('active', 'answered');
+                if (i === currentIndex) btn.classList.add('active');
+                if (userAnswers[i] !== null) btn.classList.add('answered');
+            }
+        }
+
+        function finishExam() {
+            clearInterval(timerInterval);
+            let score = 0, attempted = 0;
+            questions.forEach((q, i) => {
+                if (userAnswers[i] !== null) {
+                    attempted++;
+                    if (userAnswers[i] === q.a) score++;
+                }
+            });
+            document.getElementById('res-score').textContent = `${score}/20`;
+            document.getElementById('res-accuracy').textContent = attempted > 0 ? `${Math.round((score/attempted)*100)}%` : '0%';
+            document.getElementById('exam-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
